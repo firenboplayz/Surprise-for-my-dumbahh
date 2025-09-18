@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My DUMBAHH 💕</title>
+  <style>
+    :root{
+      --bg:#FFF7FB;
+      --card:#ffffff;
+      --accent:#ff6b9a;
+      --muted:#776770;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 18px rgba(34,20,40,0.10);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#FFF7FB 0%, #FFF0F6 100%);
+      color:#2b2030;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+    .wrap{
+      width:100%;
+      max-width:920px;
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    header{display:flex;gap:16px;align-items:center}
+    .avatar{
+      width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#ffd4e0,#ffd7f0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:32px;color:#74123e;box-shadow:0 6px 14px rgba(183,78,128,0.12)
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 16px;color:var(--muted)}
+    .typing{color:var(--accent);font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .card{
+      background:var(--glass);backdrop-filter: blur(6px);border-radius:12px;padding:14px;box-shadow: 0 4px 12px rgba(0,0,0,0.04)
+    }
+    .gallery{display:flex;gap:8px;overflow:hidden}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .small-row{display:flex;gap:8px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#ff88b3);
+      color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+    }
+
+    .muted{color:var(--muted);font-size:14px}
+    .list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .list .item{padding:10px;border-radius:10px;background:rgba(255,255,255,0.6);display:flex;gap:10px;align-items:flex-start}
+    .countdown{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+    .countdown .time{font-weight:700;font-size:18px;color:#432431}
+    .secret{display:flex;gap:8px;align-items:center;margin-top:12px}
+    input[type="text"]{padding:8px;border-radius:10px;border:1px solid #eee;flex:1}
+    audio{width:100%;margin-top:8px;border-radius:8px}
+    footer{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+    /* small screens */
+    @media (max-width:860px){
+      .grid{grid-template-columns:1fr; }
+      .gallery img{height:120px}
+    }
+    /* typing cursor */
+    .cursor{display:inline-block;width:8px;height:18px;background:var(--accent);margin-left:6px;border-radius:3px;opacity:1;animation:blink 1s infinite}
+    @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+  
+    /* confetti canvas */
+    #confetti{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <canvas id="confetti"></canvas>
+
+    <header>
+      <div class="avatar">💖</div>
+      <div>
+        <h1>For my lil dumb traitor — a little surprise 💖</h1>
+        <p class="lead"><b>A page I, the sigma man, made just to make you smile. </b><span class="typing" id="typed"></span><span class="cursor"></span></p>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:12px">
+      <div>
+        <div class="card">
+          <div class="slideshow" id="slideshow">
+
+<div class="slides" id="slides">
+              
+          <div class="list" style="margin-top:14px">
+            <div class="item"><strong>Playlist:</strong>
+              <div style="flex:1;margin-left:6px">
+                <div class="muted"><b>Click to open my playlist I made for you</b></div>
+                <a id="playlistLink" href="https://youtube.com/playlist?list=PLqQCc_nAPp1UlYnlYbhuBU2FMe-3T7NvW&si=LkdJIst2bfaKuDcS" target="_blank" class="btn" style="margin-top:8px;display:inline-block">Open playlist</a>
+              </div>
+            </div>
+
+            <div class="item">
+              <div style="width:48px;height:48px;border-radius:8px;background:#fef8ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:#b03b6a">🎤</div>
+              <div style="flex:1">
+                <div style="font-weight:700">Voice message</div>
+                <div class="muted"></div> <code>lISTEN THAT SHIT</code></div>
+                <audio id="voice" controls src="dumbass.mp3">Your browser doesn't support audio.</audio>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div style="margin-top:12px;text-align:center;">
+          <button class="btn" id="confettiBtn">Make it rain hearts 🎉</button>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">A little note</h3>
+          <p class="muted">Open this when you need a smile. You are loved, today and every day. — from me 💌</p>
+
+<div style="margin-top:14px">
+            <div style="font-weight:700;margin-bottom:8px">Quick list</div>
+            <ol class="muted">
+              <li>You laugh at my dumb jokes</li>
+              <li>Your courage inspires me</li>
+              <li>Our late-night talks are my favorite</li>
+            </ol>
+          </div>
+
+    <footer>Made with ♡ — hope it makes you smile</footer>
+  </div>
+
+  <script>
+    // TYPING LINE
+    const lines = [
+      "Thinking of you...",
+      "You are my favorite hello",
+      "Distance only makes me want you more"
+    ];
+    let i=0, j=0, forward=true;
+    const typed = document.getElementById('typed');
+    function tick(){
+      const line = lines[i];
+      typed.textContent = line.slice(0,j);
+      if(forward){ j++; if(j>line.length){ forward=false; setTimeout(()=>{forward=false},700);} }
+      else { j--; if(j===0){ forward=true; i=(i+1)%lines.length } }
+      setTimeout(tick, forward?90:40);
+    }
+    tick();
+
+    // SLIDESHOW
+    // Simple confetti/hearts animation
+    (function(){
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      function resize(){ canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; }
+      window.addEventListener('resize', resize); resize();
+      const pieces = [];
+      function makePieces(){
+        for(let i=0;i<40;i++){
+          pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height - canvas.height,
+            vx: (Math.random()-0.5)*1.6,
+            vy: 1 + Math.random()*3,
+            size: 6 + Math.random()*12,
+            rot: Math.random()*360,
+            color: ['#ff6b9a','#ffb3c9','#ffd6e6'][Math.floor(Math.random()*3)]
+          });
+        }
+      }
+      function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(const p of pieces){
+          ctx.save();
+          ctx.translate(p.x,p.y);
+          ctx.rotate(p.rot*Math.PI/180);
+          // heart-like shape using path
+          ctx.beginPath();
+          const s = p.size/10;
+          ctx.moveTo(0, -6*s);
+          ctx.bezierCurveTo(-6*s,-14*s, -18*s,-6*s, -10*s,4*s);
+          ctx.bezierCurveTo(-6*s,10*s,0,14*s,0,18*s);
+          ctx.bezierCurveTo(0,14*s,6*s,10*s,10*s,4*s);
+          ctx.bezierCurveTo(18*s,-6*s,6*s,-14*s,0,-6*s);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 2;
+        }
+        // remove off-screen and keep small pool
+        for(let i=pieces.length-1;i>=0;i--){
+          if(pieces[i].y > canvas.height + 30) pieces.splice(i,1);
+        }
+        requestAnimationFrame(draw);
+      }
+      document.getElementById('confettiBtn').addEventListener('click', ()=>{
+        makePieces();
+      });
+      draw();
+    })();
+
+    // small UX: if voice file missing, hide player until available
+    (function(){
+      const audio = document.getElementById('voice');
+      audio.addEventListener('error', ()=>{
+        audio.style.display = 'none';
+      });
+    })();
+
+  </script>
+</body>
+</html>
